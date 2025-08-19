@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myora - Profile</title>
+    <style>
+        :root {
+            --navy: #1a1f36;
+            --teal: #00bfa6;
+            --coral: #ff6b6b;
+            --ivory: #f9f9f9;
+            --gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: var(--ivory);
+            color: var(--navy);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideLeft {
+            from { transform: translateX(-40px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        header {
+            background: var(--navy);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--ivory);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--ivory);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--ivory);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--coral);
+        }
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            left: 0;
+            bottom: -4px;
+            transition: width 0.3s;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 4px 25px rgba(0,0,0,0.08);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: var(--ivory);
+            border-right: 1px solid var(--gray);
+            padding: 25px 20px;
+            animation: slideLeft 0.8s ease-out;
+        }
+
+        .sidebar h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--coral);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: var(--navy);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: var(--teal);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0,191,166,0.4);
+        }
+
+        .profile-content {
+            flex: 1;
+            padding: 30px;
+            animation: fadeIn 1s ease-in-out 0.2s backwards;
+        }
+
+        .profile-content h2 {
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--teal);
+            padding-bottom: 5px;
+            color: var(--navy);
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .profile-section:nth-child(1) { animation-delay: 0.3s; }
+        .profile-section:nth-child(2) { animation-delay: 0.5s; }
+        .profile-section:nth-child(3) { animation-delay: 0.7s; }
+        .profile-section:nth-child(4) { animation-delay: 0.9s; }
+
+        .profile-section h4 {
+            margin-bottom: 8px;
+            color: var(--coral);
+            font-weight: 600;
+        }
+
+        .profile-section p {
+            background-color: var(--ivory);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--gray);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .profile-section p:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .edit-btn {
+            color: var(--teal);
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+        .edit-btn:hover {
+            color: var(--coral);
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: var(--ivory);
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+        }
+        .footer-section h3 {
+            color: var(--teal);
+        }
+        .footer-section a {
+            display: block;
+            color: var(--ivory);
+            text-decoration: none;
+            margin: 5px 0;
+        }
+        .footer-section a:hover {
+            color: var(--coral);
+        }
+        .social-icons a {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 1.2em;
+            color: var(--ivory);
+        }
+        .social-icons a:hover {
+            color: var(--coral);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Myora</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/categories">Categories</a>
+            <a href="/wishlist">Wishlist</a>
+            <a href="/cart">Cart</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Hello, <%= name %></h3>
+            <a href="#">My Orders</a>
+            <h3>Account Settings</h3>
+            <a href="#">Profile Information</a>
+            <a href="#">Manage Addresses</a>
+            <a href="#">My Coupons</a>
+            <h3>Payments</h3>
+            <a href="#">Gift Cards</a>
+            <a href="#">Saved UPI </a>
+        </div>
+
+        <div class="profile-content">
+            <h2>Personal Information</h2>
+
+            <div class="profile-section">
+                <h4>Name <span class="edit-btn">Edit</span></h4>
+                <p><%= name %> <%= surname %></p>
+            </div>
+
+            <div class="profile-section">
+                <h4>Gender <span class="edit-btn">Edit</span></h4>
+                <p><%= gender %></p>
+            </div>
+
+            <div class="profile-section">
+                <h4>Email Address <span class="edit-btn">Edit</span></h4>
+                <p><%= email %></p>
+            </div>
+
+            <div class="profile-section">
+                <h4>Mobile Number <span class="edit-btn">Edit</span></h4>
+                <p><%= mobile %></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Myora</h3>
+                <p>Email: support@myora.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Address: 123 Bay Street, New Delhi, India</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

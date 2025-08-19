@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Myora — Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --navy:#1a1f36;
+      --teal:#00bfa6;
+      --coral:#ff6b6b;
+      --ivory:#f9f9f9;
+      --gray:#e0e0e0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--ivory);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+    header h1 span {
+      margin-left: 0.5rem;
+    }
+    nav a {
+      color: white;
+      margin-left: 1.5rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .cart-container {
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+      flex: 1;
+    }
+    .empty-cart {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .empty-cart h2 {
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      background: var(--teal);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+    .btn:hover {
+      background: #009e8d;
+    }
+    .cart-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-item span {
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .quantity-controls button {
+      background: var(--teal);
+      border: none;
+      color: white;
+      font-size: 1rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .remove-btn {
+      color: var(--coral);
+      font-size: 0.9rem;
+      margin-left: 1rem;
+      text-decoration: none;
+    }
+    .cart-summary {
+      background: white;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--navy);
+    }
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: auto;
+    }
+    footer .links {
+      margin-bottom: 1rem;
+    }
+    footer .links a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    footer .social-icons a {
+      margin: 0 0.5rem;
+      display: inline-block;
+      color: white;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+    footer p {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛒 <span>Myora</span></h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/categories">Categories</a>
+      <a href="/wishlist">Wishlist</a>
+      <a href="/cart">Cart</a>
+    </nav>
+  </header>
+
+  <div class="cart-container">
+    <% if (cart.length === 0) { %>
+      <div class="empty-cart">
+        <h2>Your cart is empty 🥺</h2>
+        <a href="/products" class="btn">Browse Products</a>
+      </div>
+    <% } else { %>
+      <% cart.forEach(function(item) { %>
+        <div class="cart-item">
+          <div>
+            <span><strong><%= item.name %></strong></span><br>
+            <span>₹<%= item.price %></span>
+          </div>
+          <div class="quantity-controls">
+            <button>-</button>
+            <span><%= item.quantity %></span>
+            <button>+</button>
+            <a href="/cart/remove/<%= item.id %>" class="remove-btn">Remove</a>
+          </div>
+        </div>
+      <% }) %>
+
+      <div class="cart-summary">
+        <span>Subtotal</span>
+        <span>₹<%= subtotal %></span>
+      </div>
+    <% } %>
+  </div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footer Example</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    footer {
+      background-color: #001f29; /* Dark navy/teal shade */
+      color: #f1f1f1;
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    footer h3 {
+      color: #00c288; /* Teal/green shade */
+      margin-bottom: 15px;
+    }
+    footer p, footer a {
+      margin: 6px 0;
+      color: #f1f1f1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    footer a:hover {
+      color: #00c288;
+    }
+    .footer-section {
+      flex: 1;
+    }
+    .social-icons a {
+      margin-right: 12px;
+      font-size: 18px;
+      color: #f1f1f1;
+      text-decoration: none;
+    }
+    .social-icons a:hover {
+      color: #00c288;
+    }
+  </style>
+  <!-- Font Awesome CDN for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <footer>
+    <div class="footer-section">
+      <h3>Myora</h3>
+      <p>Email: support@myora.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Address: 123 Bay Street, New Delhi, India</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#">About Us</a><br>
+      <a href="#">Contact Us</a><br>
+      <a href="#">Privacy Policy</a><br>
+      <a href="#">Terms & Conditions</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
+
+  <!-- FontAwesome for icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
